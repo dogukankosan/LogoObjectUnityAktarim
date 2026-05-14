@@ -1,98 +1,79 @@
-# 📦 PostalCode - Smart Address & Zip Code Manager
+# 🚀 LogoObjectUnity - Advanced ERP Integration Suite
 
-![License](https://img.shields.io/github/license/dogukankosan/PostalCode?style=for-the-badge)
-![Stars](https://img.shields.io/github/stars/dogukankosan/PostalCode?style=for-the-badge)
-![Last Commit](https://img.shields.io/github/last-commit/dogukankosan/PostalCode?style=for-the-badge)
-![.NET](https://img.shields.io/badge/.NET%20Framework-4.8%2B-blue?style=for-the-badge&logo=dotnet)
+![License](https://img.shields.io/github/license/dogukankosan/LogoObjectUnity?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/dogukankosan/LogoObjectUnity?style=for-the-badge)
+![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.8-blue?style=for-the-badge&logo=dotnet)
+![LOGO](https://img.shields.io/badge/LOGO-Unity%20Objects-orange?style=for-the-badge)
 
-> **PostalCode**, ERP sistemleri (özellikle LOGO vb.) ve özel veritabanları için adres yönetimini dijitalleştiren, şehir/ilçe bazlı posta kodu seçimini otomatize eden profesyonel bir C#/.NET masaüstü çözümüdür.
+> **LogoObjectUnity**, Excel üzerindeki verileri LOGO Tiger/Go3 sistemlerine yüksek performans ve maksimum güvenlik ile aktaran, modern Dark UI tasarımına sahip profesyonel bir entegrasyon çözümüdür.
 
 ---
 
 ## 🌟 Öne Çıkan Özellikler
 
-* **🗂 Çoklu Veritabanı (Multi-Company) Desteği:** Tek bir arayüz üzerinden farklı şirket/şube veritabanlarına dinamik geçiş yapabilme.
-* **🏙 Akıllı Posta Kodu Seçimi:** Excel tabanlı veri seti üzerinden Şehir > İlçe > Mahalle hiyerarşisi ile saniyeler içinde doğru posta koduna ulaşım.
-* **📋 Toplu Adres Yönetimi:** Cari kartlar üzerindeki hatalı veya eksik posta kodlarını toplu olarak güncelleme ve valide etme.
-* **🛠 Modern UI/UX:** DevExpress bileşenleri ile güçlendirilmiş, yüksek performanslı ve estetik grid yönetimi.
-* **🌐 PTT Entegrasyonu:** Uygulama içerisinden ayrılmadan, yerleşik WebView üzerinden resmi PTT posta kodu sorgulama sayfasına erişim.
-* **⚡ Hızlı Kayıt:** Seçilen verinin tek tıkla SQL Server tarafındaki ilgili tablolara anlık yansıtılması.
+* **🌑 Modern Dark Mode UI:** DevExpress bileşenleri ve özel `GDI+` çizim metodları ile optimize edilmiş, göz yormayan profesyonel arayüz.
+* **⚡ LOGO Unity Objects Entegrasyonu:** `L10005` lisans anahtarı ve COM interop üzerinden LOGO ERP sistemine doğrudan ve hatasız veri transferi.
+* **🔐 Üst Düzey Güvenlik:** * **AES-256 CBC:** Hassas bağlantı verilerini SQLite üzerinde şifreli saklama.
+  * **Hardware ID:** Makine bazlı lisans doğrulama sistemi.
+* **📊 Akıllı Excel Motoru:** `EPPlus` kütüphanesi ile hızlı veri okuma, dinamik şablon oluşturma ve ön-validasyon işlemleri.
+* **🛠 Otomatik Veri Onarımı:** Aktarım sırasında eksik olan **Lot/Seri** bilgilerini SQL üzerinden otomatik olarak tespit eder ve `SERILOTN` tablolarına anlık ekleyerek aktarımı kesintisiz sürdürür.
+* **🎯 UI Feedback:** İşlem durumlarını gösteren dinamik durum dotları (`C_SUCCESS`, `C_DANGER`, `C_WARN`) ve akıcı Progress Bar yönetimi.
 
 ---
 
-## 🏗 Proje Yapısı & Mimari
+## 🏗 Teknik Mimari
 
-Uygulama, modüler bir yapı üzerine inşa edilmiştir:
+Proje, kurumsal ihtiyaçlara cevap verecek modüler bir yapıdadır:
 
-| Dosya / Modül | Açıklama |
+| Modül | Teknik Sorumluluk |
 | :--- | :--- |
-| `CompanyChoose.cs` | Dinamik SQL bağlantı yönetimi ve veritabanı seçim katmanı. |
-| `Form1.cs` | Ana dashboard; cari kart listeleme, grid operasyonları ve toplu işlemler. |
-| `PostaKodlari.cs` | Excel veri motoru; mahalle ve kod eşleştirme mantığının yönetimi. |
-| `database.txt` | SQL Connection String konfigürasyon dosyası. |
-| `excellocation.txt` | Posta kodu veri setinin (Excel) dosya yolu yapılandırması. |
+| `ProductionLogoForm.cs` | **Ana Motor:** Aktarım mantığı, Excel işleme ve dinamik UI yönetimi. |
+| `DatabaseManager.cs` | **Veri Güvenliği:** SQLite bağlantısı ve AES-256 şifreleme/deşifreleme işlemleri. |
+| `LicenseChecker.cs` | **Lisanslama:** Donanım kimliği bazlı API üzerinden uzaktan lisans kontrolü. |
+| `HardwareInfo.cs` | **Hardware ID:** CPU ve HDD üzerinden makineye özel eşsiz anahtar üretimi. |
 
 ---
 
-## 🚀 Kurulum ve Yapılandırma
+## 🚀 Kurulum ve Başlatma
 
-### 1. Ön Gereksinimler
-* .NET Framework 4.8 veya üzeri
-* MS SQL Server
-* DevExpress UI Library (Grid ve Form bileşenleri için)
-
-### 2. Adımlar
-1.  **Projeyi Klonlayın:**
-    ```bash
-    git clone [https://github.com/dogukankosan/PostalCode.git](https://github.com/dogukankosan/PostalCode.git)
-    ```
-2.  **Veritabanı Ayarı:** `bin/Debug` (veya Release) klasöründeki `database.txt` dosyasına geçerli SQL bağlantı cümlenizi ekleyin.
-3.  **Veri Seti Ayarı:** Posta kodlarını içeren Excel dosyasının yolunu `excellocation.txt` dosyasına tanımlayın.
-4.  **Derleyin:** Visual Studio ile `PostalCode.sln` dosyasını açın ve `Build` işlemini gerçekleştirin.
+1.  **Bağlantı Ayarları:** Uygulama dizinindeki `Database\Settings.db` dosyasının mevcut olduğundan emin olun.
+2.  **SQL Yapılandırması:** SQL Server bağlantı cümlesini `database.txt` veya uygulama içi ayarlar panelinden tanımlayın.
+3.  **LOGO Servisleri:** LOGO Unity Objects (LObjects.exe) servisinin sunucuda kayıtlı ve çalışır durumda olduğunu doğrulayın.
+4.  **Derleme:** Visual Studio 2022+ ile `.sln` dosyasını açın ve `Build` edin.
 
 ---
 
-## 💡 Kullanım Senaryosu
+## 💡 Aktarım Akışı (WorkFlow)
 
-1.  **Giriş:** Uygulama açıldığında çalışılacak şirket veritabanını seçin.
-2.  **Listeleme:** Ana ekranda posta kodu eksik olan veya güncellenmesi gereken cari kartlar listelenir.
-3.  **Seçim:** Grid üzerinden bir satıra tıkladığınızda sağ panelde Excel'den beslenen şehir/ilçe listesi aktifleşir.
-4.  **Güncelleme:** Doğru mahalle/semt seçimini yaptıktan sonra "Kaydet" butonu ile veritabanındaki `POSTA_KODU` alanını anlık güncelleyin.
-5.  **PTT Kontrol:** Şüpheli durumlarda dahili WebView ile PTT üzerinden manuel teyit yapın.
-
----
-
-## 🛠 Teknik Detaylar
-
-* **Data Access:** `System.Data.SqlClient` ile yüksek performanslı SQL operasyonları.
-* **Excel Engine:** Büyük veri setlerini (60.000+ satır) hızlı okuyabilen optimize edilmiş Excel entegrasyonu.
-* **UI Components:** `DevExpress.XtraGrid` ve `XtraEditors` ile gelişmiş filtreleme ve sıralama özellikleri.
+1.  **Validasyon:** Excel'deki malzeme kodları LOGO SQL tabloları üzerinden kontrol edilir.
+2.  **Ön İşlem:** Eğer veri setinde yeni Lot/Seri numaraları varsa, bunlar SQL üzerinden LOGO standartlarına uygun şekilde otomatik açılır.
+3.  **Aktarım:** Unity Objects üzerinden `DO_SALES_DISPATCHES` veya ilgili fiş türü ile LOGO'ya veri basılır.
+4.  **Raporlama:** Başarılı ve hatalı kayıtlar grid üzerinde renk kodlarıyla kullanıcıya raporlanır.
 
 ---
 
-## 🤝 Katkıda Bulunma
+## 🛠 Kullanılan Teknolojiler
 
-1.  Projeyi Forklayın.
-2.  Yeni bir Feature Branch oluşturun (`git checkout -b feature/YeniOzellik`).
-3.  Değişikliklerinizi Commit edin (`git commit -m 'Yeni özellik eklendi'`).
-4.  Branch'inizi Push edin (`git push origin feature/YeniOzellik`).
-5.  Bir Pull Request açın.
+* **UI:** DevExpress WinForms & Custom GDI+ Rendering
+* **Database:** MS SQL Server & SQLite
+* **Excel:** EPPlus
+* **Security:** System.Security.Cryptography (AES-256)
+* **Integrator:** Logo Unity Objects (COM Interop)
 
 ---
 
 ## 📄 Lisans
 
-Bu proje **MIT Lisansı** altında lisanslanmıştır. Daha fazla bilgi için `LICENSE` dosyasına göz atabilirsiniz.
+Bu proje **MIT Lisansı** altında korunmaktadır.
 
 ---
 
 ## 📬 İletişim
 
 * **👨‍💻 Geliştirici:** [@dogukankosan](https://github.com/dogukankosan)
-* **🌐 LinkedIn:** [Doğukan Koşan](https://www.linkedin.com/in/dogukankosan/)
-* **📢 Destek:** Bir hata bulursanız veya öneriniz varsa lütfen [Issues](https://github.com/dogukankosan/PostalCode/issues) kısmından bildirin.
+* **📢 Destek:** Karşılaştığınız sorunlar için [Issues](https://github.com/dogukankosan/LogoObjectUnity/issues) sekmesini kullanabilirsiniz.
 
 ---
 <p align="center">
-  Crafted with ❤️ for better address management.
+  <i>"Verimlilik için tasarlandı, güvenlik için kodlandı."</i>
 </p>
