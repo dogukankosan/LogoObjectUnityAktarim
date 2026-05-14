@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.37131.7
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LogoObjectUnityWF", "LogoObjectUnityWF\LogoObjectUnityWF.csproj", "{FE2AE77B-8C44-43CF-A0F6-0F5ECAF09381}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FE2AE77B-8C44-43CF-A0F6-0F5ECAF09381}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FE2AE77B-8C44-43CF-A0F6-0F5ECAF09381}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FE2AE77B-8C44-43CF-A0F6-0F5ECAF09381}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FE2AE77B-8C44-43CF-A0F6-0F5ECAF09381}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1AD6EC2E-1FDE-4CA7-A894-FF21C92D8EBB}
+	EndGlobalSection
+EndGlobal
