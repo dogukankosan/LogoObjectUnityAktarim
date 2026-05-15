@@ -7,6 +7,9 @@
 
 > **LogoObjectUnity**, Excel üzerindeki verileri LOGO Tiger/Go3 sistemlerine yüksek performans ve maksimum güvenlik ile aktaran, modern Dark UI tasarımına sahip profesyonel bir entegrasyon çözümüdür.
 
+<img width="1256" height="845" alt="indir" src="https://github.com/user-attachments/assets/2e554eb5-6f26-467a-8f62-14d7161170f5" />
+
+
 ---
 
 ## 🌟 Öne Çıkan Özellikler
