@@ -78,6 +78,4 @@ Bu proje **MIT Lisansı** altında korunmaktadır.
 * **📢 Destek:** Karşılaştığınız sorunlar için [Issues](https://github.com/dogukankosan/LogoObjectUnity/issues) sekmesini kullanabilirsiniz.
 
 ---
-<p align="center">
-  <i>"Verimlilik için tasarlandı, güvenlik için kodlandı."</i>
-</p>
+
