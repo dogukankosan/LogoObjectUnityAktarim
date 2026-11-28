@@ -39,6 +39,8 @@ secrets.json
 # Local databases (contain encrypted credentials)
 *.db
 *.db-journal
+# Empty template DB shipped with the repo
+!LogoObjectUnityWF/LogoObjectUnityWF/Database/Settings.db
 *.sqlite
 *.sqlite3
 

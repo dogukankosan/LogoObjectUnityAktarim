@@ -39,7 +39,7 @@ Proje, kurumsal ihtiyaçlara cevap verecek modüler bir yapıdadır:
 
 ## 🚀 Kurulum ve Başlatma
 
-1.  **Bağlantı Ayarları:** Uygulama dizinindeki `Database\Settings.db` dosyasının mevcut olduğundan emin olun.
+1.  **Bağlantı Ayarları:** `LogoObjectUnityWF/Database/Settings.db` boş bir şablon veritabanıdır ve derlemede çıktı klasörüne kopyalanır. Demo giriş: kullanıcı adı `admin`, şifre `admin` (canlı kullanımda değiştirin).
 2.  **SQL Yapılandırması:** SQL Server bağlantı cümlesini `database.txt` veya uygulama içi ayarlar panelinden tanımlayın.
 3.  **LOGO Servisleri:** LOGO Unity Objects (LObjects.exe) servisinin sunucuda kayıtlı ve çalışır durumda olduğunu doğrulayın.
 4.  **Derleme:** Visual Studio 2022+ ile `.sln` dosyasını açın ve `Build` edin.
