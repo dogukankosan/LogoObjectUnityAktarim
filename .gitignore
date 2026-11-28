@@ -1,0 +1,46 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+*.pdb
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+project.assets.json
+
+# Publish
+PubTmp/
+publish/
+*.pubxml
+*.pubxml.user
+
+# Secrets / local config
+appsettings.Development.json
+appsettings.Production.json
+appsettings.*.local.json
+*.env
+.env*
+secrets.json
+
+# Local databases (contain encrypted credentials)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Real API config (copy appsettings.example.json -> appsettings.json)
+LogoObjectUnityLicenceAPI/LogoObjectUnityLicenceAPI/appsettings.json
