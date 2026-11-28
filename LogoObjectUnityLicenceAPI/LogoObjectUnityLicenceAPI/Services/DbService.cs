@@ -45,7 +45,9 @@ namespace LogoObjectUnityLicenceAPI.Services
                     UpdatedAt = reader.GetDateTime(7)
                 };
             }
-            _cache.Set(cacheKey, license, CacheDuration);
+            // Only cache found licenses; caching misses lets random IDs fill memory
+            if (license != null)
+                _cache.Set(cacheKey, license, CacheDuration);
             return license;
         }
         public void WriteLog(string? hardwareId, string? requestIp,

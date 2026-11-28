@@ -28,6 +28,15 @@ namespace LogoObjectUnityLicenceAPI.Controllers
                     Mesaj = "hardwareId parametresi zorunludur."
                 });
             }
+            // ── Format kontrolü (DB ve log'a gitmeden çöp istekleri ele) ─────────
+            if (!IsValidHardwareId(hardwareId))
+            {
+                return BadRequest(new LicenseResponse
+                {
+                    Gecerli = false,
+                    Mesaj = "hardwareId formatı geçersiz."
+                });
+            }
             try
             {
                 License? license = _db.GetLicense(hardwareId);
@@ -85,6 +94,18 @@ namespace LogoObjectUnityLicenceAPI.Controllers
                     Mesaj = "Sunucu hatası oluştu. Lütfen tekrar deneyin."
                 });
             }
+        }
+        // Hardware ID: 1-128 chars, letters/digits/'-'/'_' (client sends SHA-256 hex)
+        private static bool IsValidHardwareId(string value)
+        {
+            if (value.Length > 128)
+                return false;
+            foreach (char c in value)
+            {
+                if (!(char.IsAsciiLetterOrDigit(c) || c == '-' || c == '_'))
+                    return false;
+            }
+            return true;
         }
     }
 }

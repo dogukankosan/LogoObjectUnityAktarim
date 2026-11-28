@@ -21,16 +21,19 @@ namespace LogoObjectUnityLicenceAPI
             // DbService DI
             builder.Services.AddScoped<DbService>();
             // ── Rate Limiting ─────────────────────────────────────────────────
-            // Aynı IP'den saniyede max 10 istek
+            // Aynı IP'den saniyede max 10 istek (her IP ayrı kova)
             builder.Services.AddRateLimiter(options =>
             {
-                options.AddFixedWindowLimiter("fixed", opt =>
-                {
-                    opt.Window = TimeSpan.FromSeconds(1);
-                    opt.PermitLimit = 10;
-                    opt.QueueLimit = 0;
-                    opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
-                });
+                options.AddPolicy("fixed", httpContext =>
+                    RateLimitPartition.GetFixedWindowLimiter(
+                        partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+                        factory: _ => new FixedWindowRateLimiterOptions
+                        {
+                            Window = TimeSpan.FromSeconds(1),
+                            PermitLimit = 10,
+                            QueueLimit = 0,
+                            QueueProcessingOrder = QueueProcessingOrder.OldestFirst
+                        }));
                 // Rate limit aşılınca 429 dön
                 options.OnRejected = async (context, token) =>
                 {
@@ -64,13 +67,7 @@ namespace LogoObjectUnityLicenceAPI
             }
             else
             {
-                // Production'da Swagger sadece yerel erişime açık
-                app.UseSwagger();
-                app.UseSwaggerUI(c =>
-                {
-                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "License API v1");
-                    c.RoutePrefix = "swagger";
-                });
+                // Production'da Swagger kapalı (API yapısı dışarı açılmaz)
                 app.UseHsts();
             }
             // Rate limiter — ilk sıraya al
