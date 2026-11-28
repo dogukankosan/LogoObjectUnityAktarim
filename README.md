@@ -42,7 +42,8 @@ Proje, kurumsal ihtiyaçlara cevap verecek modüler bir yapıdadır:
 1.  **Bağlantı Ayarları:** `LogoObjectUnityWF/Database/Settings.db` boş bir şablon veritabanıdır ve derlemede çıktı klasörüne kopyalanır. Demo giriş: kullanıcı adı `admin`, şifre `admin` (canlı kullanımda değiştirin).
 2.  **SQL Yapılandırması:** SQL Server bağlantı cümlesini `database.txt` veya uygulama içi ayarlar panelinden tanımlayın.
 3.  **LOGO Servisleri:** LOGO Unity Objects (LObjects.exe) servisinin sunucuda kayıtlı ve çalışır durumda olduğunu doğrulayın.
-4.  **Derleme:** Visual Studio 2022+ ile `.sln` dosyasını açın ve `Build` edin.
+4.  **Lisans API:** `LogoObjectUnityLicenceAPI/Database/LicenseDB_Setup.sql` dosyasını SSMS ile çalıştırarak lisans veritabanını (`Licenses`, `ApiLogs`) oluşturun; ardından `appsettings.example.json` dosyasını `appsettings.json` olarak kopyalayıp bağlantı bilgilerini girin.
+5.  **Derleme:** Visual Studio 2022+ ile `.sln` dosyasını açın ve `Build` edin.
 
 ---
 
